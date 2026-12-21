@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPG — Арена</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+  <script src="portraits.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="header">
+      <div>
+        <h1>RPG-поединки</h1>
+      </div>
+      <div class="status" aria-live="polite">
+        <span id="status">Ожидание боя</span>
+        <strong>Ход <span id="turn-count">0</span></strong>
+      </div>
+    </header>
+
+    <section class="panel setup">
+      <div class="section-heading">
+        <h2>Участники</h2>
+        <span id="alive-count">В строю: 6 из 6</span>
+      </div>
+      <div class="table-wrap">
+        <table class="fighters">
+          <thead>
+            <tr>
+              <th>Боец</th>
+              <th>Жизнь</th>
+              <th>Мана</th>
+              <th>Оружие</th>
+              <th>Прочность</th>
+              <th>Дальность</th>
+              <th>В бою</th>
+            </tr>
+          </thead>
+          <tbody id="fighters"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Управление боем">
+      <button id="start" class="primary">Начать бой</button>
+      <button id="step">Один ход</button>
+      <button id="reset">Сбросить</button>
+      <label class="speed">Скорость
+        <select id="speed">
+          <option value="700">Обычная</option>
+          <option value="250">Быстрая</option>
+          <option value="1100">Медленная</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="battle-layout">
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Игровое поле</h2>
+        </div>
+        <div class="arena" id="arena"></div>
+        <p class="result" id="result" aria-live="polite"></p>
+      </section>
+      <section class="panel log-panel">
+        <div class="section-heading">
+          <h2>Журнал боя</h2>
+          <span id="log-count">Событий: 0</span>
+        </div>
+        <ol class="log" id="log" aria-label="Хронология боя"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
